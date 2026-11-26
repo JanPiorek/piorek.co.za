@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piorek</title>
+  <meta name="description" content="Jan Piorek's home page. Home of GenoCode, a small language for 3D creatures you can code, breed and dance.">
+  <link rel="canonical" href="https://piorek.co.za/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Piorek">
+  <meta property="og:description" content="Home of GenoCode, a small language for 3D creatures you can code, breed and dance.">
+  <meta property="og:url" content="https://piorek.co.za/">
+  <meta property="og:image" content="https://piorek.co.za/flower.webp">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/src/main.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Piorek</h1>
+      <p class="lede">A small corner of the web. Right now, that means GenoCode.</p>
+    </header>
+
+    <section aria-labelledby="genocode">
+      <h2 id="genocode"><img src="/genocode.svg" alt="" width="36" height="36"> GenoCode</h2>
+      <p>
+        GenoCode is a small language for 3D creatures. Each creature is a short program, and its
+        numbers and colours are <em>genes</em>: change them, mutate them, or breed two creatures into
+        a child. Creatures can move, and dance in time to music.
+      </p>
+
+      <figure>
+        <div class="stage">
+          <img class="poster" src="/flower.webp" alt="" width="720" height="480">
+          <canvas data-creature aria-label="A pink GenoCode flower whose petals slowly open and close"></canvas>
+        </div>
+        <figcaption>
+          This flower is 46 lines of GenoCode, drawn live in your browser.
+          <span class="variants" aria-label="Variants"></span>
+        </figcaption>
+      </figure>
+
+      <p>A few of its genes, each with the range it can evolve in:</p>
+<pre><code><span class="k">gene</span> petal_length = 3 <span class="k">in</span> 1.5..5     <span class="c">// how long each petal is</span>
+<span class="k">gene</span> petal_width = 0.8 <span class="k">in</span> 0.3..1.4  <span class="c">// how wide each petal is</span>
+<span class="k">gene</span> open = 60 <span class="k">in</span> 10..85            <span class="c">// how far the petals lean out</span></code></pre>
+
+      <p class="links">
+        <a class="button" href="https://genocode.piorek.co.za/">Try GenoCode →</a>
+        <a href="https://github.com/genocode-org">Source on GitHub</a>
+      </p>
+    </section>
+  </main>
+  <footer>© 2026 Jan Piorek · <a href="https://www.linkedin.com/in/janpiorek" rel="me">LinkedIn</a></footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

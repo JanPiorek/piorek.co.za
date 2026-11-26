@@ -1,0 +1,185 @@
+:root {
+  --bg: #f7f7f5;
+  --fg: #1b1b1f;
+  --muted: #5d5d66;
+  --card: #ffffff;
+  --line: #e2e2e6;
+  --accent: #0a7ea8;
+  --code-bg: #efeff2;
+  --code-key: #a3307a;
+  --code-comment: #6f6f78;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111114;
+    --fg: #ececef;
+    --muted: #a0a0aa;
+    --card: #1a1a1f;
+    --line: #2c2c33;
+    --accent: #5fd0ff;
+    --code-bg: #1a1a1f;
+    --code-key: #ff8fd2;
+    --code-comment: #8b8b96;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main,
+footer {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+main {
+  padding-top: 12vh;
+  padding-bottom: 48px;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 0 48px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+a {
+  color: var(--accent);
+}
+
+figure {
+  margin: 28px 0;
+}
+
+/* The picture and the live flower sit in the same place; the flower fades in over the picture. */
+.stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.stage > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.poster {
+  object-fit: cover;
+}
+
+.stage canvas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.stage.live canvas {
+  opacity: 1;
+}
+
+figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.variants {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.variants button {
+  font: inherit;
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.variants button:hover,
+.variants button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+pre {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border-radius: 10px;
+  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+pre .k {
+  color: var(--code-key);
+}
+
+pre .c {
+  color: var(--code-comment);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
+footer {
+  padding-bottom: 32px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

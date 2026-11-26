@@ -1,0 +1,18 @@
+{
+  "name": "piorek.co.za",
+  "private": true,
+  "description": "The home page at piorek.co.za, with a live GenoCode flower.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@genocode/core": "0.11.10",
+    "@genocode/render": "0.13.7"
+  },
+  "devDependencies": {
+    "vite": "8.3.4"
+  }
+}
