@@ -80,10 +80,10 @@ figure {
   margin: 28px 0;
 }
 
-/* The picture and the live flower sit in the same place; the flower fades in over the picture. */
+/* The picture and the live creature sit in the same place; the creature fades in over the picture. */
 .stage {
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);

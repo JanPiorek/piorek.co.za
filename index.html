@@ -3,21 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Piorek</title>
+  <title>Jan Piorek</title>
   <meta name="description" content="Jan Piorek's home page. Home of GenoCode, a small language for 3D creatures you can code, breed and dance.">
   <link rel="canonical" href="https://piorek.co.za/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Piorek">
-  <meta property="og:description" content="Home of GenoCode, a small language for 3D creatures you can code, breed and dance.">
-  <meta property="og:url" content="https://piorek.co.za/">
-  <meta property="og:image" content="https://piorek.co.za/flower.webp">
+  <!-- The card WhatsApp, LinkedIn, Slack and others show when the link is shared. -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jan Piorek">
+  <meta property="og:title" content="Jan Piorek">
+  <meta property="og:description" content="Home of GenoCode: code, breed and dance 3D creatures.">
+  <meta property="og:url" content="https://piorek.co.za/">
+  <meta property="og:image" content="https://piorek.co.za/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Piorek, home of GenoCode, with Twirla, a dancing flower creature">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/src/main.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>Piorek</h1>
+      <h1>Jan Piorek</h1>
       <p class="lede">A small corner of the web. Right now, that means GenoCode.</p>
     </header>
 
@@ -31,19 +38,19 @@
 
       <figure>
         <div class="stage">
-          <img class="poster" src="/flower.webp" alt="" width="720" height="480">
-          <canvas data-creature aria-label="A pink GenoCode flower whose petals slowly open and close"></canvas>
+          <img class="poster" src="/twirla.webp" alt="" width="720" height="540">
+          <canvas data-creature aria-label="Twirla, a green flower dancer in a red petal skirt, dancing"></canvas>
         </div>
         <figcaption>
-          This flower is 46 lines of GenoCode, drawn live in your browser.
+          Twirla, a flower that dances like a person, drawn live in your browser. Try its variants:
           <span class="variants" aria-label="Variants"></span>
         </figcaption>
       </figure>
 
       <p>A few of its genes, each with the range it can evolve in:</p>
-<pre><code><span class="k">gene</span> petal_length = 3 <span class="k">in</span> 1.5..5     <span class="c">// how long each petal is</span>
-<span class="k">gene</span> petal_width = 0.8 <span class="k">in</span> 0.3..1.4  <span class="c">// how wide each petal is</span>
-<span class="k">gene</span> open = 60 <span class="k">in</span> 10..85            <span class="c">// how far the petals lean out</span></code></pre>
+<pre><code><span class="k">gene</span> height = 1 <span class="k">in</span> 0.5..2 <span class="k">log</span>  <span class="c">// how big the whole dancer is</span>
+<span class="k">gene</span> sway = 14 <span class="k">in</span> 0..30        <span class="c">// how far the hips swing on each beat</span>
+<span class="k">gene</span> crown = 6 <span class="k">in</span> 0..8         <span class="c">// how many crown petals have grown</span></code></pre>
 
       <p class="links">
         <a class="button" href="https://genocode.piorek.co.za/">Try GenoCode →</a>

@@ -1,5 +1,5 @@
-// The page is plain HTML with a picture of the flower. The 3D code (three.js and GenoCode, about
-// 170 KB to download) loads only when the flower comes near the screen, then the live flower
+// The page is plain HTML with a picture of Twirla. The 3D code (three.js and GenoCode, about
+// 175 KB to download) loads only when the creature comes near the screen, then the live creature
 // takes the picture's place.
 
 const canvas = document.querySelector("canvas[data-creature]");
@@ -12,12 +12,15 @@ const observer = new IntersectionObserver(
     if (!entry.isIntersecting) return;
     observer.disconnect();
     try {
-      const { startFlower } = await import("./flower.js");
-      const view = startFlower(canvas, buttons, () => stage.classList.add("live"));
+      const [{ startCreature }, { default: source }] = await Promise.all([
+        import("./creature.js"),
+        import("./Twirla.genie?raw"),
+      ]);
+      const view = startCreature(canvas, buttons, source, () => stage.classList.add("live"));
       if (posterMode) savePoster(view);
     } catch (error) {
       // No WebGL, or the script didn't load: the picture stays, which is fine.
-      console.warn("The live flower didn't start:", error);
+      console.warn("The live creature didn't start:", error);
     }
   },
   { rootMargin: "200px" },
@@ -26,8 +29,8 @@ observer.observe(canvas);
 
 // Development only: see vite.config.js.
 async function savePoster(view) {
-  await new Promise((resolve) => setTimeout(resolve, 500));
+  await new Promise((resolve) => setTimeout(resolve, 1500));
   const picture = await view.picture(2);
   await fetch("/__poster", { method: "POST", body: picture });
-  console.log("Saved public/flower.png");
+  console.log("Saved public/poster.png");
 }

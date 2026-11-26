@@ -1,10 +1,11 @@
 # piorek.co.za
 
-The home page at https://piorek.co.za: a short note about GenoCode with a live GenoCode flower.
+The home page at https://piorek.co.za: a short note about GenoCode with Twirla, a live GenoCode dancer.
 
-The page is plain HTML (`index.html`, `src/main.css`) with a picture of the flower
-(`public/flower.webp`). The 3D code (`src/flower.js`, about 170 KB compressed) loads only when the
-flower comes near the screen, then the live flower fades in over the picture.
+The page is plain HTML (`index.html`, `src/main.css`) with a picture of Twirla
+(`public/twirla.webp`). The 3D code (`src/creature.js`, about 175 KB compressed) loads only when
+the creature comes near the screen, then the live creature fades in over the picture. It's drawn
+on the viewer's default background rather than Twirla's own.
 
 ## Develop
 
@@ -13,16 +14,24 @@ npm install
 npm run dev
 ```
 
-## Change the flower
+## Change the creature
 
-Edit `src/Flower.genie`, then make a new picture: open http://localhost:5173/?poster while
-`npm run dev` is running, which saves `public/flower.png`, and then
+`src/Twirla.genie` is a copy of Twirla from the GenoCode repo's `creatures` folder. After changing
+it (or swapping in another creature in `src/main.js`), make a new picture: open
+http://localhost:5173/?poster while `npm run dev` is running, which saves `public/poster.png`, and then
 
 ```
-magick public/flower.png -resize 720x -quality 82 public/flower.webp && rm public/flower.png
+magick public/poster.png -resize 720x -quality 82 public/twirla.webp && rm public/poster.png
 ```
 
 ## Publish
 
 Every push to `main` builds the site and publishes it with GitHub Pages
 (`.github/workflows/pages.yml`). `public/CNAME` holds the domain.
+
+## Link preview
+
+`public/preview.jpg` (1200 × 630) is the card WhatsApp, LinkedIn and others show when the link is
+shared, set by the `og:` tags in `index.html`. It's a big snapshot of Twirla (from `?poster`) with
+the text added in ImageMagick. WhatsApp keeps a card for a while, so a changed card may take a day
+or so to show for a link that's already been shared.
