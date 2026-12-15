@@ -6,12 +6,16 @@
 // Clicking a variant morphs the creature into it: its genes glide from where they are to the
 // variant's over MORPH_SECONDS, while it keeps dancing, and the camera glides from the old frame to
 // the new one. A click during a morph starts a new one from wherever the creature has got to.
+//
+// A creature that only moves to music would stand still here, so it turns slowly instead, one
+// full turn every TURN_SECONDS, to show itself from every side.
 
 import { check, build, morph } from "@genocode/core";
 import { CreatureView, creatureBounds } from "@genocode/render";
 
 const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MORPH_SECONDS = 1.2;
+const TURN_SECONDS = 40;
 
 export function startCreature(canvas, buttons, source, onReady) {
   const program = check(source);
@@ -29,6 +33,8 @@ export function startCreature(canvas, buttons, source, onReady) {
   let onScreen = true;
   let nextFrame = 0;
   let ready = false;
+  let changed = true; // whether the shapes need building again
+  const turning = !program.live && !lessMotion;
 
   // Where everything a variant does over its first eight seconds fits, worked out once each.
   function boundsOf(variant) {
@@ -68,12 +74,23 @@ export function startCreature(canvas, buttons, source, onReady) {
       genes = morph(morphing.from, morphing.to, eased).values;
       frame = between(morphing.fromFrame, morphing.toFrame, eased);
       aimed = false;
+      changed = true;
       if (t === 1) morphing = undefined;
     }
     if (!aimed) {
       aimCamera(frame);
       aimed = true;
+      changed = true; // the speck has taken the creature's place
     }
+    if (turning) {
+      const half = (Math.PI * now) / TURN_SECONDS;
+      view.setPose([0, Math.sin(half), 0, Math.cos(half)]);
+    }
+    if (!changed && !program.live) {
+      requestNext();
+      return;
+    }
+    changed = false;
     const built = build(program, { genes, inputs: { time: lessMotion ? 0 : now } });
     if (built.ok) {
       view.setCreature(built.shapes, true);
@@ -83,8 +100,12 @@ export function startCreature(canvas, buttons, source, onReady) {
         whenIdle(() => choices.forEach((variant) => whenIdle(() => boundsOf(variant))));
       }
     }
+    requestNext();
+  }
+
+  function requestNext() {
     cancelAnimationFrame(nextFrame);
-    const moving = (program.live && !lessMotion) || morphing;
+    const moving = (program.live && !lessMotion) || morphing || turning;
     if (moving && onScreen) nextFrame = requestAnimationFrame(draw);
   }
 
@@ -95,6 +116,7 @@ export function startCreature(canvas, buttons, source, onReady) {
       genes = new Map(variant.values);
       frame = boundsOf(variant);
       aimed = false;
+      changed = true;
     } else {
       const from = { genes: program.genes, values: new Map(genes) };
       const start = performance.now() / 1000;

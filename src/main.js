@@ -1,4 +1,4 @@
-// The page is plain HTML with a picture of Twirla. The 3D code (three.js and GenoCode, about
+// The page is plain HTML with a picture of Kaleidos. The 3D code (three.js and GenoCode, about
 // 175 KB to download) loads only when the creature comes near the screen, then the live creature
 // takes the picture's place.
 
@@ -14,7 +14,7 @@ const observer = new IntersectionObserver(
     try {
       const [{ startCreature }, { default: source }] = await Promise.all([
         import("./creature.js"),
-        import("./Twirla.genie?raw"),
+        import("./Kaleidos.genie?raw"),
       ]);
       const view = startCreature(canvas, buttons, source, () => stage.classList.add("live"));
       if (posterMode) savePoster(view);

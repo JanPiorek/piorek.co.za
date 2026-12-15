@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 // While developing, opening http://localhost:5173/?poster draws the creature and saves the picture
 // to public/poster.png. That picture is what the page shows until the live creature has loaded.
 // Turn it into the WebP the page uses with:
-//   magick public/poster.png -resize 720x -quality 82 public/twirla.webp && rm public/poster.png
+//   magick public/poster.png -resize 720x -quality 82 public/kaleidos.webp && rm public/poster.png
 function savePoster() {
   return {
     name: "save-poster",
